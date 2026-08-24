@@ -1,0 +1,357 @@
+{
+  "dataset_name": "Classic Dynamics-on-Networks Gold Annotations",
+  "version": "0.1.0",
+  "annotation_scope": "Research question, model, equations, network operators, methods, findings, limitations, and source pages.",
+  "page_convention": "pdf_page is the 1-based page in the referenced PDF file. journal_page is included when printed journal pagination is available.",
+  "papers": [
+    {
+      "id": "watts_strogatz_1998",
+      "citation": "Watts, D. J. and Strogatz, S. H. (1998). Collective dynamics of small-world networks. Nature 393, 440-442.",
+      "doi": "10.1038/30918",
+      "paper_type": "model introduction with numerical experiments",
+      "research_question": {
+        "text": "Can sparse networks interpolate between regular lattices and random graphs while retaining high clustering and short path lengths, and do these structural changes have important dynamical consequences?",
+        "pdf_pages": [1, 2, 3]
+      },
+      "network_model": {
+        "name": "Watts-Strogatz rewiring model",
+        "construction": "Start from a ring lattice with n vertices and mean degree k; rewire each edge with probability p while avoiding duplicate edges.",
+        "network_types": ["undirected", "unweighted", "small-world", "randomly rewired ring lattice"],
+        "parameters": [
+          {"symbol": "n", "meaning": "number of vertices"},
+          {"symbol": "k", "meaning": "number of nearest-neighbor edges per vertex"},
+          {"symbol": "p", "meaning": "edge rewiring probability"}
+        ],
+        "pdf_pages": [1, 2]
+      },
+      "network_quantities": [
+        {
+          "name": "characteristic path length",
+          "symbol": "L(p)",
+          "definition": "Average shortest-path length over all pairs of vertices.",
+          "pdf_page": 2
+        },
+        {
+          "name": "clustering coefficient",
+          "symbol": "C(p)",
+          "definition": "Average fraction of possible edges that actually exist among each vertex's neighbors.",
+          "pdf_page": 2
+        }
+      ],
+      "dynamical_models": [
+        {
+          "name": "discrete-time susceptible-infective-removed spreading process",
+          "equation_or_rule": "One infective seed is introduced at t=0; during one unit of infectious time, each infective node transmits independently to each susceptible neighbor with probability r.",
+          "variables": ["t: discrete time", "r: infectiousness/transmission probability"],
+          "network_role": "Transmission is restricted to graph edges.",
+          "pdf_pages": [2, 3],
+          "needs_visual_check": false
+        },
+        {
+          "name": "coupled phase oscillators",
+          "equation_or_rule": "The paper reports simulations of oscillators coupled along network edges but does not print the full oscillator equation in the main text.",
+          "variables": [],
+          "network_role": "Small-world shortcuts reduce the number of edges required for near-mean-field synchronization.",
+          "pdf_page": 3,
+          "needs_visual_check": false
+        }
+      ],
+      "methods": [
+        {"name": "network rewiring sweep", "description": "Numerically vary p from a regular ring to a random graph and measure normalized L(p) and C(p).", "pdf_pages": [1, 2]},
+        {"name": "dynamical simulation", "description": "Simulate disease spreading and other dynamics across the rewired network family.", "pdf_pages": [2, 3]},
+        {"name": "empirical network comparison", "description": "Compare actor, power-grid, and C. elegans networks with corresponding random graphs.", "pdf_page": 2}
+      ],
+      "key_findings": [
+        {"text": "A broad intermediate regime has path lengths close to random graphs while clustering remains close to the regular lattice.", "pdf_pages": [1, 2]},
+        {"text": "A small amount of rewiring sharply lowers the infectiousness needed for a large outbreak and accelerates global spreading.", "pdf_page": 3},
+        {"text": "Small-world coupled phase oscillators synchronize almost as readily as the mean-field model with far fewer edges.", "pdf_page": 3}
+      ],
+      "limitations": [
+        "The paper introduces several deliberately simplified dynamical examples rather than a unified analytical stability theory.",
+        "The model preserves the number of vertices and edges and does not represent weighted, directed, temporal, or adaptive networks."
+      ]
+    },
+    {
+      "id": "pecora_carroll_1998",
+      "citation": "Pecora, L. M. and Carroll, T. L. (1998). Master Stability Functions for Synchronized Coupled Systems. Physical Review Letters 80, 2109-2112.",
+      "doi": "10.1103/PhysRevLett.80.2109",
+      "paper_type": "analytical framework with numerical and circuit experiments",
+      "research_question": {
+        "text": "How can the local stability of a synchronous solution in an arbitrary linearly coupled array of identical dynamical systems be reduced to a low-dimensional, reusable stability calculation?",
+        "journal_pages": [2109, 2110]
+      },
+      "network_model": {
+        "name": "linearly coupled identical dynamical systems",
+        "network_operator": "coupling matrix G with zero row sum; its zero eigenvalue is tangent to the synchronization manifold and nonzero eigenvalues represent transverse modes",
+        "network_types": ["possibly asymmetric coupling", "weighted coupling matrix"],
+        "journal_pages": [2109, 2110]
+      },
+      "equations": [
+        {
+          "label": "network dynamics",
+          "expression": "dx_i/dt = F(x_i) + sigma * sum_j G_ij H(x_j)",
+          "variables": [
+            "x_i: m-dimensional state of node i",
+            "F: isolated node dynamics",
+            "H: output/coupling function",
+            "G_ij: coupling coefficients",
+            "sigma: global coupling strength"
+          ],
+          "purpose": "Defines the coupled network and the synchronization manifold x_1 = ... = x_N.",
+          "journal_page": 2109,
+          "needs_visual_check": false
+        },
+        {
+          "label": "transverse variational mode",
+          "expression": "dξ_k/dt = [DF(s) + sigma * gamma_k * DH(s)] ξ_k",
+          "variables": [
+            "s: synchronous trajectory",
+            "gamma_k: eigenvalue of G",
+            "DF, DH: Jacobians evaluated on the synchronous trajectory"
+          ],
+          "purpose": "Diagonalization of G separates the full variational equation into independent network modes.",
+          "journal_page": 2110,
+          "needs_visual_check": false
+        },
+        {
+          "label": "master stability equation",
+          "expression": "dζ/dt = [DF(s) + (alpha + i beta) DH(s)] ζ",
+          "variables": ["alpha + i beta: generic complex effective coupling parameter"],
+          "purpose": "The maximum Lyapunov or Floquet exponent as a function of the complex parameter defines the master stability function.",
+          "journal_page": 2110,
+          "needs_visual_check": false
+        }
+      ],
+      "methods": [
+        {"name": "linearization about the synchronization manifold", "description": "Construct the variational equation for perturbations around the common trajectory.", "journal_pages": [2109, 2110]},
+        {"name": "spectral mode decomposition", "description": "Diagonalize the coupling matrix to separate longitudinal and transverse perturbations.", "journal_page": 2110},
+        {"name": "Lyapunov/Floquet stability analysis", "description": "Evaluate the sign of the largest exponent for each effective coupling eigenmode.", "journal_page": 2110},
+        {"name": "Rössler-system validation", "description": "Compute a master stability surface and compare predicted mode instabilities with eight coupled Rössler-like circuits.", "journal_pages": [2110, 2111]}
+      ],
+      "key_findings": [
+        {"text": "The stability calculation separates node dynamics from network coupling eigenvalues.", "journal_page": 2110},
+        {"text": "The synchronous state is linearly stable when the master stability function is negative for every transverse eigenmode.", "journal_page": 2110},
+        {"text": "The theoretical instability regions and experimentally observed dominant modes agree well for coupled Rössler-like circuits.", "journal_page": 2111}
+      ],
+      "limitations": [
+        "The framework establishes local transverse stability; unstable invariant sets, noise, and parameter mismatch can still produce bubbling or bursting.",
+        "The basic derivation assumes identical node dynamics and a coupling Jacobian that can be separated using a constant network matrix."
+      ]
+    },
+    {
+      "id": "barahona_pecora_2002",
+      "citation": "Barahona, M. and Pecora, L. M. (2002). Synchronization in Small-World Systems. Physical Review Letters 89, 054101.",
+      "doi": "10.1103/PhysRevLett.89.054101",
+      "paper_type": "spectral stability analysis with numerical perturbation study",
+      "research_question": {
+        "text": "How does adding random shortcuts to a locally coupled lattice change the linear stability and edge cost of complete synchronization?",
+        "pdf_pages": [1, 2]
+      },
+      "network_model": {
+        "name": "Newman-Watts-style shortcut addition to a k-cycle",
+        "construction": "Start with a range-k ring lattice and add ns randomly selected undirected shortcut edges without removing existing lattice edges.",
+        "network_operator": "symmetric graph Laplacian G = G0 + Gr",
+        "parameters": [
+          {"symbol": "n", "meaning": "number of nodes"},
+          {"symbol": "k", "meaning": "lattice interaction range"},
+          {"symbol": "s", "meaning": "average number of shortcuts per node"},
+          {"symbol": "sigma", "meaning": "global coupling strength"}
+        ],
+        "pdf_pages": [1, 2]
+      },
+      "equations": [
+        {
+          "label": "master-stability condition",
+          "expression": "lambda_max(sigma * theta_k) < 0 for every transverse Laplacian eigenvalue theta_k",
+          "purpose": "Requires every transverse network mode to lie inside the stable region of the node-specific master stability function.",
+          "pdf_page": 2,
+          "needs_visual_check": false
+        },
+        {
+          "label": "eigenratio synchronizability criterion",
+          "expression": "theta_max / theta_1 < alpha_2 / alpha_1 = beta",
+          "variables": [
+            "theta_1: first nonzero Laplacian eigenvalue",
+            "theta_max: largest Laplacian eigenvalue",
+            "(alpha_1, alpha_2): stable interval of the master stability function",
+            "beta: oscillator-dependent allowable eigenratio"
+          ],
+          "purpose": "Reduces the existence of a stable synchronous state to a spectral inequality.",
+          "pdf_page": 2,
+          "needs_visual_check": false
+        },
+        {
+          "label": "small-world Laplacian perturbation",
+          "expression": "G = G0 + Gr",
+          "purpose": "Separates the deterministic ring Laplacian from the random-shortcut perturbation.",
+          "pdf_pages": [2, 3],
+          "needs_visual_check": false
+        }
+      ],
+      "methods": [
+        {"name": "master stability function", "description": "Translate oscillator stability into an allowed Laplacian eigenratio.", "pdf_pages": [1, 2]},
+        {"name": "spectral numerics", "description": "Track the first nonzero and maximum Laplacian eigenvalues as shortcuts are added.", "pdf_pages": [2, 3]},
+        {"name": "random-matrix perturbation", "description": "Approximate the perturbed Laplacian spectrum and the shortcut threshold for synchronization.", "pdf_page": 3},
+        {"name": "topological cost comparison", "description": "Compare the number of edges required for synchronization across deterministic, random, hypercube, and small-world designs.", "pdf_pages": [3, 4]}
+      ],
+      "key_findings": [
+        {"text": "Random shortcuts rapidly lower the Laplacian eigenratio and can make a previously unsynchronizable local lattice synchronizable.", "pdf_page": 2},
+        {"text": "The synchronization threshold generally lies within the small-world region but does not coincide with its onset.", "pdf_pages": [2, 3]},
+        {"text": "Shortcut addition is more edge-efficient than adding deterministic short-range layers.", "pdf_pages": [3, 4]},
+        {"text": "Small-range small-world networks have synchronization cost comparable to random graphs and hypercubes.", "pdf_page": 4}
+      ],
+      "limitations": [
+        "The primary numerical example uses identical x-coupled chaotic Rössler oscillators and complete synchronization.",
+        "The spectral perturbation approximation has a restricted asymptotic validity range.",
+        "The graph is undirected and the shortcut process is static."
+      ]
+    },
+    {
+      "id": "restrepo_ott_hunt_2005",
+      "citation": "Restrepo, J. G., Ott, E. and Hunt, B. R. (2005). Onset of synchronization in large networks of coupled oscillators. Physical Review E 71, 036151.",
+      "doi": "10.1103/PhysRevE.71.036151",
+      "paper_type": "self-consistent analytical theory with numerical validation",
+      "research_question": {
+        "text": "What determines the transition from incoherence to coherence in a large heterogeneous network of phase oscillators, and when does degree-based mean-field theory fail?",
+        "pdf_pages": [1, 2]
+      },
+      "network_model": {
+        "name": "network-coupled Kuramoto model",
+        "network_operator": "undirected adjacency matrix A",
+        "assumptions": [
+          "A_nm is usually 0 or 1 and A_nm = A_mn",
+          "natural frequencies are independently sampled from an even unimodal distribution g(omega)",
+          "the analytical approximation is best when most nodes have sufficiently high degree"
+        ],
+        "pdf_pages": [2, 11]
+      },
+      "equations": [
+        {
+          "label": "network Kuramoto dynamics",
+          "expression": "dtheta_n/dt = omega_n + k * sum_m A_nm sin(theta_m - theta_n)",
+          "variables": [
+            "theta_n: phase of oscillator n",
+            "omega_n: natural frequency",
+            "k: coupling strength",
+            "A_nm: adjacency matrix"
+          ],
+          "purpose": "Defines phase dynamics constrained by arbitrary network connectivity.",
+          "pdf_page": 2,
+          "needs_visual_check": false
+        },
+        {
+          "label": "local order parameter",
+          "expression": "r_n exp(i psi_n) = sum_m A_nm <exp(i theta_m)>_t",
+          "purpose": "Measures the coherent field experienced locally by node n.",
+          "pdf_page": 2,
+          "needs_visual_check": false
+        },
+        {
+          "label": "critical coupling",
+          "expression": "k_c = k_0 / lambda, with k_0 = 2 / (pi g(0))",
+          "variables": ["lambda: largest eigenvalue of A", "g(0): natural-frequency density at zero"],
+          "purpose": "Connects the synchronization threshold directly to adjacency spectral radius.",
+          "pdf_pages": [3, 4],
+          "needs_visual_check": false
+        },
+        {
+          "label": "degree mean-field approximation",
+          "expression": "k_mf = k_0 <d> / <d^2>",
+          "purpose": "Recovered when the leading adjacency eigenvector is approximately proportional to node degree.",
+          "pdf_pages": [1, 5],
+          "needs_visual_check": false
+        }
+      ],
+      "methods": [
+        {"name": "time-averaged self-consistency", "description": "Derive nonlinear equations for local order parameters after separating locked and drifting oscillators.", "pdf_pages": [2, 3]},
+        {"name": "perturbation theory", "description": "Expand near onset using the leading adjacency eigenvalue and eigenvector.", "pdf_pages": [4, 5]},
+        {"name": "mean-field approximation", "description": "Replace detailed spectral information by degree-distribution moments under an additional eigenvector assumption.", "pdf_pages": [5, 6]},
+        {"name": "linear stability analysis", "description": "Analyze instability of the incoherent state and finite-size fluctuation corrections.", "pdf_pages": [9, 10]},
+        {"name": "numerical simulation", "description": "Compare approximations across synthetic networks with uniform and power-law degree distributions.", "pdf_pages": [6, 7, 8]}
+      ],
+      "key_findings": [
+        {"text": "For the stated high-degree conditions, the onset of coherence is controlled by the largest eigenvalue of the adjacency matrix.", "pdf_pages": [4, 11]},
+        {"text": "Degree-moment mean-field theory can underestimate the critical coupling in heterogeneous networks, especially in tested low-exponent power-law cases.", "pdf_pages": [7, 8]},
+        {"text": "The time-averaged theory provides the most accurate tested description of the order parameter but requires the adjacency matrix and individual frequencies.", "pdf_page": 11},
+        {"text": "Finite-size fluctuations associated with low-degree nodes shift the transition toward larger coupling.", "pdf_pages": [10, 11]}
+      ],
+      "limitations": [
+        "The main theory assumes an undirected network, an even unimodal frequency distribution, and sufficiently many locked neighbors per node.",
+        "Some approximations require full knowledge of the adjacency matrix and may require individual oscillator frequencies.",
+        "Perturbative order-parameter formulas are less reliable when the leading eigenvector is strongly localized."
+      ]
+    },
+    {
+      "id": "arenas_et_al_2008",
+      "citation": "Arenas, A., Diaz-Guilera, A., Kurths, J., Moreno, Y. and Zhou, C. (2008). Synchronization in complex networks. Physics Reports 469, 93-153.",
+      "doi": "10.1016/j.physrep.2008.09.002",
+      "paper_type": "review article",
+      "research_question": {
+        "text": "How do complex-network topology and node dynamics jointly determine synchronization onset, stability, pathways, and applications?",
+        "pdf_pages": [1, 2, 4]
+      },
+      "scope": [
+        {"topic": "Kuramoto-type phase synchronization and onset", "pdf_pages": [6, 7, 8, 9, 10, 12, 13, 14, 15]},
+        {"topic": "Laplacian dynamics and synchronization time scales", "pdf_pages": [16, 17, 18, 19, 22]},
+        {"topic": "master stability function and complete synchronization", "pdf_pages": [25, 26, 27, 28]},
+        {"topic": "synchronizability and Laplacian eigenratio", "pdf_pages": [29, 30, 31, 32, 34, 35]},
+        {"topic": "community structure and topological time scales", "pdf_pages": [17, 19, 62, 73, 74]},
+        {"topic": "applications across biological, technological, and social systems", "pdf_pages": [53, 58, 64, 72, 74, 75, 76]}
+      ],
+      "canonical_equations": [
+        {
+          "label": "network Kuramoto model",
+          "expression": "dtheta_i/dt = omega_i + sigma * sum_j a_ij sin(theta_j - theta_i)",
+          "network_operator": "adjacency matrix A",
+          "purpose": "Models phase synchronization of heterogeneous oscillators on a graph.",
+          "pdf_pages": [6, 7],
+          "needs_visual_check": false
+        },
+        {
+          "label": "linearized phase dynamics",
+          "expression": "dtheta_i/dt = -sigma * sum_j L_ij theta_j",
+          "network_operator": "graph Laplacian L",
+          "purpose": "Relates relaxation toward synchrony to Laplacian eigenmodes and network time scales.",
+          "pdf_pages": [16, 17],
+          "needs_visual_check": false
+        },
+        {
+          "label": "general coupled-node dynamics",
+          "expression": "dx_i/dt = F(x_i) - sigma * sum_j L_ij H(x_j)",
+          "network_operator": "graph Laplacian L",
+          "purpose": "Starting point for complete-synchronization stability and master-stability analysis.",
+          "pdf_pages": [25, 26],
+          "needs_visual_check": false
+        },
+        {
+          "label": "master stability variational mode",
+          "expression": "deta_l/dt = [DF(s) - sigma * lambda_l DH(s)] eta_l",
+          "network_operator": "Laplacian eigenvalue lambda_l",
+          "purpose": "Separates node dynamics from topology for each transverse mode.",
+          "pdf_pages": [26, 27],
+          "needs_visual_check": false
+        }
+      ],
+      "methods_taxonomy": [
+        "self-consistent mean-field theory",
+        "linear stability analysis",
+        "spectral graph analysis",
+        "master stability function",
+        "numerical integration of coupled oscillators",
+        "order-parameter analysis",
+        "community and multiscale synchronization analysis"
+      ],
+      "key_synthesis_findings": [
+        {"text": "Synchronization cannot be characterized by topology alone; the relevant spectral condition depends on the node dynamics and coupling function.", "pdf_pages": [25, 26, 27, 29]},
+        {"text": "For phase-oscillator onset, adjacency spectral properties and degree heterogeneity affect the critical coupling and validity of mean-field approximations.", "pdf_pages": [12, 13, 14, 15]},
+        {"text": "Near complete synchrony, Laplacian eigenmodes connect network structure to relaxation time and stability.", "pdf_pages": [16, 17, 26, 27]},
+        {"text": "Synchronization dynamics can expose hierarchical community structure through separated dynamical time scales.", "pdf_pages": [17, 19, 62, 73, 74]}
+      ],
+      "limitations": [
+        "This is a broad review rather than a single-model empirical study, so annotations represent a taxonomy of frameworks rather than one experiment.",
+        "Most covered frameworks focus on pairwise, static networks; temporal, adaptive, and higher-order network dynamics are not the central scope.",
+        "Formula page ranges identify canonical presentations in the reviewed PDF and should be narrowed further if used as equation-level benchmark spans."
+      ]
+    }
+  ]
+}
